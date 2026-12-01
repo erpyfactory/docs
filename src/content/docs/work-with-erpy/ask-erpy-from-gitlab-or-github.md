@@ -1,6 +1,6 @@
 ---
 title: Ask Erpy from GitLab or GitHub
-description: Mention Erpy in comments on GitLab or GitHub to ask a question, to ask for more work on a merge request or pull request, or, on GitHub, to turn an issue into a pull request.
+description: Mention Erpy in comments on GitLab or GitHub to ask a question, to ask for more work on a merge request or pull request, or to approve an issue so that Erpy builds it.
 ---
 
 Besides the board, you can talk to Erpy in comments on GitLab or GitHub. Mention `@erpyai` and say what you want, in your own words.
@@ -95,18 +95,27 @@ On GitHub, Erpy turns an issue into a pull request in two stages: it writes the 
 - If you ask Erpy to build an issue whose requirements wait for review, or an issue with no requirements yet, your request counts as the approval: Erpy adds `erpy-prd-ready` and builds.
 - If your organization uses Factory tickets, the same flow runs on the board with buttons, see [Write your first ticket](../../get-started/06-write-your-first-ticket/).
 
-## On GitLab: tickets in Erpy Factory, comments on merge requests
+## On GitLab: tickets in Erpy Factory, comments on issues and merge requests
 
 On GitLab, write your tickets in Erpy Factory, see [Write your first ticket](../../get-started/06-write-your-first-ticket/).
 
 On GitLab, use comments to:
 
+- approve a GitLab issue, which starts the build, see [Approve a GitLab issue](#approve-a-gitlab-issue);
 - ask Erpy a question, on an issue or a merge request, see [Ask questions](#ask-questions);
 - ask for more work on a merge request: a change, fixing the failing checks or resolving the merge conflicts, see [Ask for more work on a merge request or pull request](#ask-for-more-work-on-a-merge-request-or-pull-request).
 
-If you ask on GitLab for something Erpy does not take there, such as approving requirements or building from a GitLab issue, Erpy replies:
+### Approve a GitLab issue
 
-> This isn't available on GitLab yet.
+You approve a GitLab issue by a comment, as on GitHub. You need the Builder or Admin role in Erpy Factory. Add this comment on the issue:
+
+```text
+@erpyai I approve this issue
+```
+
+Your approval starts the build. Erpy replies "I marked the requirements approved. I'm starting on this issue now. I'll open a merge request with the change." The issue gets the label `erpy-prd-ready`.
+
+If you ask Erpy to build an issue whose requirements wait for review, or an issue with no stage label, your request counts as the approval too.
 
 ### The merge request
 
